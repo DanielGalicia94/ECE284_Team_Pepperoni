@@ -1,0 +1,54 @@
+alpha2 kij_multi_corelet NK=9 cores, EP4CGX150DF31I7AD, clock constraint 100 MHz, Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+Fitter Status : Successful - Fri Dec 11 12:05:14 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : alpha2_nk9
+Top-level Entity Name : kij_multi_corelet
+Family : Cyclone IV GX
+Device : EP4CGX150DF31I7AD
+Timing Models : Final
+Total logic elements : 39,842 / 149,760 ( 27 % )
+    Total combinational functions : 37,965 / 149,760 ( 25 % )
+    Dedicated logic registers : 18,160 / 149,760 ( 12 % )
+Total registers : 18160
+Total pins : 2 / 508 ( < 1 % )
+Total virtual pins : 3,780
+Total memory bits : 92,160 / 6,635,520 ( 1 % )
+Embedded Multiplier 9-bit elements : 0 / 720 ( 0 % )
+Total GXB Receiver Channel PCS : 0 / 8 ( 0 % )
+Total GXB Receiver Channel PMA : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PCS : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PMA : 0 / 8 ( 0 % )
+Total PLLs : 0 / 8 ( 0 % )
+
++--
+; Slow 1200mV 100C Model Fmax Summary             ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 82.77 MHz ; 82.77 MHz       ; clk        ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
++--
+; Slow 1200mV -40C Model Fmax Summary             ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 94.08 MHz ; 94.08 MHz       ; clk        ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+Power Analyzer Status : Successful - Fri Dec 11 12:05:56 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : alpha2_nk9
+Top-level Entity Name : kij_multi_corelet
+Family : Cyclone IV GX
+Device : EP4CGX150DF31I7AD
+Power Models : Final
+Total Thermal Power Dissipation : 642.13 mW
+Core Dynamic Thermal Power Dissipation : 510.73 mW
+Core Static Thermal Power Dissipation : 120.91 mW
+I/O Thermal Power Dissipation : 10.49 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data
+
