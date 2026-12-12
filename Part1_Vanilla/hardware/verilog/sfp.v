@@ -22,7 +22,7 @@ for (i = 0; i < col; i = i + 1) begin : col_num
 
     always @(posedge clk) begin
         if (reset)     acc_q <= 0;
-        else if (acc)  acc_q <= first_acc ? in_i : acc_q + in_i;                       
+        else if (acc)  acc_q <= first_acc ? in_i : acc_q + in_i;
         else if (relu) acc_q <= acc_q[psum_bw-1] ? 0 : acc_q;        
     end
 
