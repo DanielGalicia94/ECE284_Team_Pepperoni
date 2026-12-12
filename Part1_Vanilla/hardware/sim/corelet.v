@@ -29,7 +29,7 @@ wire  fifo_rd;
 wire  fifo_valid;
 wire  acc;
 wire  relu;
-wire first_acc
+wire first_acc;
 //wire  sfp_wr;
 //reg  [3:0] sfp_wr_add;
 
