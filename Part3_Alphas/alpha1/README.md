@@ -16,9 +16,14 @@ The 16x16 model reaches 92.33% test accuracy (8x8 model: 92.54%) with psum_recov
 ## FPGA
 `fpga/quartus_flow.tcl` maps `multi_corelet` onto FPGA with Quartus Prime Lite 25.1, a 100 MHz clock and a 20% toggle rate. All configurations meet 100 MHz. Ratios are relative to the single core version of this alpha instead of vanilla version. Reports are in `fpga/reports/`.
 
-| Config | Cores | Logic elements | Fmax (slow 1200mV 100C) | Total power | Dynamic power |
-|---|---|---|---|---|---|
-| NI=1 NO=1 | 1 | 4,950 | 126.2 MHz (1.00x) | 223.5 mW (1.00x) | 94.0 mW |
-| NI=1 NO=2 | 2 | 9,246 | 120.4 MHz (0.95x) | 279.8 mW (1.25x) | 150.0 mW |
-| NI=2 NO=1 | 2 | 9,241 | 122.2 MHz (0.97x) | 281.7 mW (1.26x) | 151.9 mW |
-| NI=2 NO=2 | 4 | 17,786 | 123.0 MHz (0.97x) | 376.7 mW (1.69x) | 246.5 mW |
+| Parameter | 1x1 (1 core) | 1x2 (2 cores) | 2x1 (2 cores) | 2x2 (4 cores) |
+|---|---|---|---|---|
+| Fmax | 126.23 MHz (1.00x) | 120.38 MHz (0.95x) | 122.19 MHz (0.97x) | 122.97 MHz (0.97x) |
+| Switching Activity | 20% | 20% | 20% | 20% |
+| PVT | ss-1.2V-100C | ss-1.2V-100C | ss-1.2V-100C | ss-1.2V-100C |
+| Thermal Dynamic Power | 93.97 mW (1.00x) | 150.02 mW (1.60x) | 151.92 mW (1.62x) | 246.52 mW (2.62x) |
+| Total Logic Elements | 4,950 | 9,246 | 9,241 | 17,786 |
+| Total Registers | 2,352 | 4,328 | 4,328 | 8,280 |
+| Total Operations | 8x8x2 = 128 | 2x8x8x2 = 256 | 2x8x8x2 = 256 | 4x8x8x2 = 512 |
+| GOPs/s | 16.16 | 30.82 | 31.28 | 62.96 |
+| TOPs/W | 0.172 | 0.205 | 0.206 | 0.255 |

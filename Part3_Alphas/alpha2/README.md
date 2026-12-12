@@ -16,11 +16,16 @@ Every configuration passes all checks with 0 errors. The baseline is the Part 1 
 `hardware/sim/run_kij.sh` reproduces this table. It also runs the unmodified Part 1 testbench with a read-only cycle counter (`hardware/verilog/vanilla_cycle_mon.v`) to get the baseline.
 
 ## FPGA
-`fpga/quartus_flow.tcl` maps `kij_multi_corelet` onto FPGA with Quartus Prime Lite 25.1, a 100 MHz clock and a 20% toggle rate. 9 cores miss 100 MHz (Fmax 82.8 MHz, limited by the reduction adder chain), so they run at 80 MHz. Ratios are relative to Vanilla. Total power is not compared because the Vanilla run uses 196 real I/O pins (59.1 mW I/O power) while alpha2 uses virtual pins. Reports are in `fpga/reports/`.
+`fpga/quartus_flow.tcl` maps `kij_multi_corelet` onto FPGA with Quartus Prime Lite 25.1, a 100 MHz clock and a 20% toggle rate. 9 cores miss 100 MHz (Fmax 82.8 MHz, limited by the reduction adder chain), so they run at 80 MHz. Ratios are relative to Vanilla. Reports are in `fpga/reports/`.
 
-| Design | Cores | Logic elements | Fmax (slow 1200mV 100C) | Total power | Dynamic power |
-|---|---|---|---|---|---|
-| Part 1 Vanilla | 1 | 4,824 | 123.6 MHz (1.00x) | 277.5 mW | 99.3 mW (1.00x) |
-| alpha2 | 1 | 4,950 | 126.2 MHz (1.02x) | 223.5 mW | 94.0 mW (0.95x) |
-| alpha2 | 3 | 13,617 | 118.4 MHz (0.96x) | 327.0 mW | 197.0 mW (1.98x) |
-| alpha2 | 9 (80 MHz) | 40,251 | 85.4 MHz (0.69x) | 547.3 mW | 416.2 mW (4.19x) |
+| Parameter | Part 1 Vanilla | alpha2, 1 core | alpha2, 3 cores | alpha2, 9 cores (80 MHz) |
+|---|---|---|---|---|
+| Fmax | 123.59 MHz (1.00x) | 126.23 MHz (1.02x) | 118.41 MHz (0.96x) | 85.38 MHz (0.69x) |
+| Switching Activity | 20% | 20% | 20% | 20% |
+| PVT | ss-1.2V-100C | ss-1.2V-100C | ss-1.2V-100C | ss-1.2V-100C |
+| Thermal Dynamic Power | 99.30 mW (1.00x) | 93.97 mW (0.95x) | 197.04 mW (1.98x) | 416.20 mW (4.19x) |
+| Total Logic Elements | 4,824 | 4,950 | 13,617 | 40,251 |
+| Total Registers | 2,352 | 2,352 | 6,304 | 18,160 |
+| Total Operations | 8x8x2 = 128 | 8x8x2 = 128 | 3x8x8x2 = 384 | 9x8x8x2 = 1,152 |
+| GOPs/s | 15.82 | 16.16 | 45.47 | 98.36 |
+| TOPs/W | 0.159 | 0.172 | 0.231 | 0.236 |
