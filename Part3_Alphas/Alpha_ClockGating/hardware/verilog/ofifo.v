@@ -1,53 +1,46 @@
 // Created by prof. Mingu Kang @VVIP Lab in UCSD ECE department
 // Please do not spread this code without permission
-module l0 (clk, in, out, rd, wr, o_full, reset, o_ready);
+module ofifo (clk, in, out, rd, wr, o_valid, reset, o_full);
 
-  parameter row  = 8;
-  parameter bw = 4;
+  parameter col  = 8;
+  parameter simd = 1;
+  parameter bw = 16;
 
   input  clk;
-  input  wr;
+  input  [col-1:0] wr;
   input  rd;
   input  reset;
-  input  [row*bw-1:0] in;
-  output [row*bw-1:0] out;
+  input  [simd*col*bw-1:0] in;
+  output [simd*col*bw-1:0] out;
   output o_full;
-  output o_ready;
+  output o_valid;
 
-  wire [row-1:0] empty;
-  wire [row-1:0] full;
-  reg [row-1:0] rd_en;
+  wire  [col-1:0] full;
+  wire  [col-1:0] empty; 
+
+  assign o_full = full[7];
+  // assign o_valid = !empty[0] && !empty[1] && !empty[2] && !empty[3] && !empty[4] && !empty[5] && !empty[6] && !empty[7];
+  assign o_valid = &(~empty);
+
   
   genvar i;
 
-  assign o_ready = !(|full);
-  assign o_full  = full[7];
-
-
-  for (i=0; i<row ; i=i+1) begin : row_num
+  generate
+  for (i=0; i < col ; i=i+1) begin : col_idx
       wire wclk, rclk;
-      clk_gate cg_wr (.clk(clk), .en(wr       | reset), .gclk(wclk));
-      clk_gate cg_rd (.clk(clk), .en(rd_en[i] | reset), .gclk(rclk));
-      fifo_depth64 #(.bw(bw)) fifo_instance (
-      .rd_clk(rclk),
-	  .wr_clk(wclk),
-	  .rd(rd_en[i]),
-	  .wr(wr),
-      .o_empty(empty[i]),
-      .o_full(full[i]),
-	  .in(in[bw*(i+1)-1:bw*i]),
-	  .out(out[bw*(i+1)-1:bw*i]),
-      .reset(reset));
+      clk_gate cg_wr (.clk(clk), .en(wr[i] | reset), .gclk(wclk));
+      clk_gate cg_rd (.clk(clk), .en(rd    | reset), .gclk(rclk));
+      fifo_depth64 #(.bw(bw), .simd(simd)) fifo_instance (
+	 .rd_clk(rclk),
+	 .wr_clk(wclk),
+	 .rd(rd),
+	 .wr(wr[i]),
+	 .in(in[bw*simd*(i+1)-1:bw*simd*i]),
+	 .out(out[bw*simd*(i+1)-1:bw*simd*i]),
+	 .o_full(full[i]),
+	 .o_empty(empty[i]),
+         .reset(reset));
   end
-
-
-  always @ (posedge clk) begin
-      if (reset) begin
-          rd_en <= 8'b00000000;
-      end
-      else
-      //////////////// version2: read 1 row at a time /////////////////
-      rd_en <= {rd_en[row-2:0], rd};
-  end
+  endgenerate
 
 endmodule
