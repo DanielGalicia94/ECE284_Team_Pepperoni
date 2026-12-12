@@ -8,6 +8,8 @@ The OS schedule runs load, pass 0, drain, pass 1, drain one after another. Two k
   bit (`inst[0]`) travels with execute through the skew, so each PE moves `c_q` to `d_q` in its own cycle.
 Changed files: `act_mem_2bank.v` (new), `core.v`, `corelet.v`, `mac_tile.v`, `mac_row.v`, `mac_array.v`, `core_tb.v`.
 
+`software/` holds the stimulus export script and describes the data sets.
+
 ## Results
 16/16 on trained, random and pruned data. Deliberately mistimed schedules (drain 6 cycles early, "first" 1 cycle late)
 give 5 and 8 errors, so the test checks the overlap timing.

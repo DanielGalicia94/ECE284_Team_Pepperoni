@@ -7,6 +7,8 @@ hold, and both multiplier inputs are forced to 0 (operand isolation), so the mul
 Built on `alpha_os_dataflow`; changed files: `mac_tile.v`, `mac_row.v`, `mac_array.v`. The testbench also counts MACs,
 bit toggles and SRAM accesses (simulation only, under `ifdef ACT_COUNT`).
 
+`software/` holds the stimulus export script and describes the three data sets.
+
 ## Results
 16/16 on trained, random and 4x4-pruned data.
 

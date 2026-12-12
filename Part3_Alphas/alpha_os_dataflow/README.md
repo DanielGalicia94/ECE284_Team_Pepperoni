@@ -12,6 +12,8 @@ Changed vs. Vanilla: `mac_tile.v` (psum stays, drain path), `mac_row.v` / `mac_a
 `corelet.v` (IFIFO), `core.v` (separate weight SRAM, 48-bit instruction), `sfp.v` (ReLU only), `core_tb.v` (OS order and schedule).
 `docs/` has the dataflow, corelet and core schematics, WS vs OS, and the testbench timing.
 
+`software/` holds the stimulus export script and explains where the test data comes from.
+
 ## Results
 16/16 on the trained layer and on random vectors (`hardware/sim/extra_data/random_testvectors`).
 
