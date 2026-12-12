@@ -1,4 +1,4 @@
-# Cyclone IV FPGA Mapping of alpha2
+# Cyclone IV FPGA Mapping of alpha_multicore_kij
 
 `kij_multi_corelet` on EP4CGX150DF31I7AD, Quartus Prime Lite 25.1. Values are taken from the `alpha2_*.summary.txt` files in this folder.
 
@@ -15,4 +15,4 @@
 | GOPs/s | 16.16 | 45.47 | 98.36 |
 | TOPs/W | 0.172 | 0.231 | 0.236 |
 
-- The 9 cores varient cannot achieve 100 MHz, so it runs on Fmax = 82.77 MHz, please refer `alpha2_nk9.summary.txt` and our report for more detail, so the 80 MHz run is used.
+- The 9-core variant misses 100 MHz (Fmax 82.77 MHz, see `alpha2_nk9.summary.txt`), so the 80 MHz run is used.

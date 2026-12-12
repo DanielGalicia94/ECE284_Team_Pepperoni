@@ -1,4 +1,4 @@
-# Cyclone IV FPGA Mapping of alpha1
+# Cyclone IV FPGA Mapping of alpha_multicore_tile
 
 Mapping `multi_corelet` on EP4CGX150DF31I7AD, using Quartus Prime Lite 25.1, 100 MHz clock constraint. Values are taken from the `alpha1_*.summary.txt` files in this folder.
 
