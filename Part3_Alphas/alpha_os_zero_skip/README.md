@@ -29,7 +29,7 @@ Other data: `vvp compiled +data=extra_data/random_testvectors` or `+data=extra_d
 
 ## FPGA
 `fpga/setup_project.tcl` creates the Quartus Prime 19.1 project for `corelet.v` (EP4CGX150DF31I7AD, 10 ns clock in `fpga/clock.sdc`,
-20% input toggle rate): `cd fpga && quartus_sh -t setup_project.tcl`, then compile and run the Power Analyzer. Screenshots are in `fpga/reports/`.
+20% input toggle rate): `cd fpga && quartus_sh -t setup_project.tcl`, then compile and run the Power Analyzer. 
 
 | Parameter | alpha_os_dataflow | alpha_os_zero_skip |
 |---|---|---|
