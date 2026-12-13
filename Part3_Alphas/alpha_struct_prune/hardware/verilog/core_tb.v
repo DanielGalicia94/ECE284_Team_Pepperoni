@@ -182,7 +182,7 @@ initial begin
     end
   if (active_rows != row || active_cols != col)
     $fatal(1, "Mask population must match physical dimensions: rows=%0d cols=%0d", row, col);
-  $display("Physical array %0dx%0d, PEs=%0d, INPUT_MASK=%h OUTPUT_MASK=%h", row, col, row*col, input_mask, output_mask);
+  $display("Physical array %0dx%0d, PEs=%0d", row, col, row*col);
   inst_w   = 0; 
   D_xmem   = 0;
   CEN_xmem = 1;

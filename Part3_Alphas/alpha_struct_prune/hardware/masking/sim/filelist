@@ -10,3 +10,5 @@
 ../verilog/ofifo.v
 ../verilog/fifo_depth64.v
 ../verilog/sfp.v
+../verilog/core_tb.v
+
