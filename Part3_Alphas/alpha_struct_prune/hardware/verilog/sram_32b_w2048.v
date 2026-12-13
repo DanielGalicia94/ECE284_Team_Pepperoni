@@ -1,7 +1,10 @@
 // Created by prof. Mingu Kang @VVIP Lab in UCSD ECE department
 // Please do not spread this code without permission 
 module sram_32b_w2048 (CLK, D, Q, CEN, WEN, A);
-    
+  
+  parameter num = 2048;
+  parameter DATA_WIDTH = 32;
+  
   input  CLK;
   input  WEN;
   input  CEN;
@@ -9,8 +12,6 @@ module sram_32b_w2048 (CLK, D, Q, CEN, WEN, A);
   input  [10:0] A;
   output [DATA_WIDTH-1:0] Q;
   
-  parameter num = 2048;
-  parameter DATA_WIDTH = 32;
   reg [DATA_WIDTH-1:0] memory [num-1:0];
   reg [10:0] add_q;
   assign Q = memory[add_q];
