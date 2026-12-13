@@ -1,9 +1,7 @@
-`core_tb` in **part3**:The testbench is from course github, most codes are completed. 
-We just need to fill in the data loading, mac execution and finally sfp processing<br>
+**Hello there**
 
-The data texts in **part4**: 1 for activation, 9 for weight, 1 for psum memory address and 1 for output validation. 
-I believe claude is better at generating 8x8 matrices with 4 bit random numbers and calculating their multiplication results than me. 
-`decoded.txt` is the readable explanation for us to read, so we can manually verify the results if we want.
-If we don't want the data from AI, we can write a python code to generate that and verify the results.
+If you are reading this, you are in our initial branch, or a rough approximation of one. If you look through all our branches, you will see that many of us worked on our own without a clear structure, so filenames got mixed up.
 
-The main branch is the same as our vanilla and part234 branches, everything else are in their own branches
+So we decided to put together an approximation of the parts that were ready by the time of the presentation. Keep in mind that other parts were still in progress; you can see them in our very numerous branches, but they were not ready to run at that point.
+
+We had Part 1 (vanilla), Part 2, and 3 alphas ready to run. Note that our alphas are named rather than numbered, which we don't think will be a problem. Anyway, thanks for your help during this quarter!
