@@ -1,9 +1,11 @@
-`core_tb` in **part3**:The testbench is from course github, most codes are completed. 
-We just need to fill in the data loading, mac execution and finally sfp processing<br>
+Welcome to our final branch! Here you will find all of our alphas, as well as some compound alphas.
 
-The data texts in **part4**: 1 for activation, 9 for weight, 1 for psum memory address and 1 for output validation. 
-I believe claude is better at generating 8x8 matrices with 4 bit random numbers and calculating their multiplication results than me. 
-`decoded.txt` is the readable explanation for us to read, so we can manually verify the results if we want.
-If we don't want the data from AI, we can write a python code to generate that and verify the results.
+Everything is up to date. Just a few quick notes:
 
-The main branch is the same as our vanilla and part234 branches, everything else are in their own branches
+1. The testbenches we used had different input file names, so we updated them for the vanilla design, but our alphas still use the old testbench file names.
+
+2. The alpha folders aren't numbered like in the example; we just gave them names.
+
+3. Everything should run with the `iveri` and `irun` commands, but just in case, each alpha's README.md includes alternate commands for running it.
+
+With all of that, enjoy looking through our project, and thank you for helping us through this quarter!
