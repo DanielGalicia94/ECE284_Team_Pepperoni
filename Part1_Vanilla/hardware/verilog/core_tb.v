@@ -289,66 +289,65 @@ initial begin
 
 
   ////////// Accumulation /////////
-  out_file = $fopen("psum.txt", "r");  
+  out_file = $fopen("psum.txt", "r");
 
   // Following three lines are to remove the first three comment lines of the file
-  out_scan_file = $fscanf(out_file,"%s", answer); 
-  out_scan_file = $fscanf(out_file,"%s", answer); 
-  out_scan_file = $fscanf(out_file,"%s", answer); 
+  out_scan_file = $fscanf(out_file,"%s", answer);
+  out_scan_file = $fscanf(out_file,"%s", answer);
+  out_scan_file = $fscanf(out_file,"%s", answer);
 
   error = 0;
 
 
 
-  $display("############ Verification Start during accumulation #############"); 
+  $display("############ Verification Start during accumulation #############");
 
-  for (i=0; i<len_onij+1; i=i+1) begin 
+  for (i=0; i<len_onij+1; i=i+1) begin
 
-    #0.5 clk = 1'b0; 
-    #0.5 clk = 1'b1; 
+    #0.5 clk = 1'b0;
+    #0.5 clk = 1'b1;
 
-    if (i>0) begin
-     out_scan_file = $fscanf(out_file,"%128b", answer); // reading from out file to answer
-       if (sfp_out == answer)
-         $display("%2d-th output featuremap Data matched! :D", i); 
-       else begin
-         $display("%2d-th output featuremap Data ERROR!!", i); 
-         $display("sfpout: %128b", sfp_out);
-         $display("answer: %128b", answer);
-         error = 1;
-       end
-    end
-    
+
     if (i<len_onij) begin
         //Accumulation
-        for (j=0; j<len_kij+1; j=j+1) begin 
-            #0.5 clk = 1'b0;   
+        for (j=0; j<len_kij+1; j=j+1) begin
+            #0.5 clk = 1'b0;
             if (j<len_kij) begin CEN_pmem = 0; WEN_pmem = 1; acc_scan_file = $fscanf(acc_file,"%11b", A_pmem); end
             else  begin CEN_pmem = 1; WEN_pmem = 1; end
-    
+
             if (j>0)  acc = 1;
             if (j==1) first_acc = 1; else first_acc = 0;
-            #0.5 clk = 1'b1;   
+            #0.5 clk = 1'b1;
         end
         //write back to psum
         #0.5 clk = 1'b0; acc = 0; first_acc = 0; CEN_pmem = 0; WEN_pmem = 0; A_pmem = ACC_BASE + i;
-        #0.5 clk = 1'b1; 
+        #0.5 clk = 1'b1;
         //relu
         #0.5 clk = 1'b0; CEN_pmem = 1; WEN_pmem = 1; relu = 1;
-        #0.5 clk = 1'b1; 
+        // check pre-ReLU: sfp_out here = accumulated value before ReLU (same as written to ACC_BASE+i)
+        out_scan_file = $fscanf(out_file,"%128b", answer); // reading from psum.txt (pre-ReLU) to answer
+        if (sfp_out == answer)
+          $display("%2d-th output featuremap Data matched! :D", i+1);
+        else begin
+          $display("%2d-th output featuremap Data ERROR!!", i+1);
+          $display("sfpout: %128b", sfp_out);
+          $display("answer: %128b", answer);
+          error = 1;
+        end
+        #0.5 clk = 1'b1;
         //write back
         #0.5 clk = 1'b0; relu = 0; CEN_pmem = 0; WEN_pmem = 0; A_pmem = RELU_BASE + i;
-        #0.5 clk = 1'b1; 
-    
+        #0.5 clk = 1'b1;
+
         #0.5 clk = 1'b0; CEN_pmem = 1; WEN_pmem = 1; A_pmem = 0;
-        #0.5 clk = 1'b1; 
+        #0.5 clk = 1'b1;
     end
-  end  
-    
+  end
+
 
   if (error == 0) begin
-  	$display("############ No error detected ##############"); 
-  	$display("########### Project Completed !! ############"); 
+  	$display("############ No error detected ##############");
+  	$display("########### Project Completed !! ############");
 
   end
 
