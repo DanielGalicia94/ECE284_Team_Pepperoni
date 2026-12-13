@@ -1,5 +1,6 @@
 // Created by prof. Mingu Kang @VVIP Lab in UCSD ECE department
 // Please do not spread this code without permission
+`timescale 1ns / 1ps
 module core (clk, D_xmem, sfp_out, inst, reset, ofifo_valid, row_enable, col_enable);
 
 parameter col = 8;
