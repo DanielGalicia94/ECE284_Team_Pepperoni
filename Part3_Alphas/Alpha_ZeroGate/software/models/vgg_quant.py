@@ -2,7 +2,7 @@
 import torch
 import torch.nn as nn
 import math
-from models.quant_layer import *
+from ECE284_Project_Team7.Part3_Alphas.Alpha_ZeroGate.software.models.quant_layer import *
 
 
 

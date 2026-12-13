@@ -1,15 +1,11 @@
-**Hello there**
+Welcome to our final branch! Here you will find all of our alphas, as well as some compound alphas.
 
-If you are reading this, you are in our initial branch, or a rough approximation of one. If you look through all our branches, you will see that many of us worked on our own without a clear structure, so filenames got mixed up.
+Everything is up to date. Just a few quick notes:
 
-So we decided to put together an approximation of the parts that were ready by the time of the presentation. Keep in mind that other parts were still in progress; you can see them in our very numerous branches, but they were not ready to run at that point.
+1. The testbenches we used had different input file names, so we updated them for the vanilla design, but our alphas still use the old testbench file names.
 
-We had Part 1 (vanilla), Part 2, and 3 alphas ready to run. Note that our alphas are named rather than numbered, which we don't think will be a problem. Anyway, thanks for your help during this quarter!
+2. The alpha folders aren't numbered like in the example; we just gave them names.
 
-Now each of the parts where modified to run with the commands like the final branch but you can check our progress in our branches
+3. Everything should run with the `iveri` and `irun` commands, but just in case, each alpha's README.md includes alternate commands for running it.
 
-Part2 -> BigPart2
-
-Alphas -> respective branches
-
-Vanilla -> branch: part234
+With all of that, enjoy looking through our project, and thank you for helping us through this quarter!

@@ -418,7 +418,6 @@ initial begin
   $display("array passes run (differential): %0d   (conventional would need 8)", passes_run);
   $display("execute cycles: %0d   array-phase cycles: %0d   (%0d per pass)",
            exec_cycles, array_cycles, array_cycles / passes_run);
-  $display("conventional estimate: %0d array-phase cycles (8 passes)", (array_cycles / passes_run) * 8);
   $display("SFU-phase cycles: %0d", sfu_cycles);
 
   if (error == 0) begin
