@@ -9,5 +9,7 @@ We had Part 1 (vanilla), Part 2, and 3 alphas ready to run. Note that our alphas
 Now each of the parts where modified to run with the commands like the final branch but you can check our progress in our branches
 
 Part2 -> BigPart2
+
 Alphas -> respective branches
+
 Vanilla -> branch: part234
